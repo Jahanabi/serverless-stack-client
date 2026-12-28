@@ -14,12 +14,10 @@ export default function Home() {
 
   const [notes, setNotes] = useState([]);
   const { isAuthenticated } = useAppContext();
-  const [isLoading, setIsLoading] = useState(true);
-
+  
   useEffect(() => {
     async function onLoad() {
       if (!isAuthenticated) {
-        setIsLoading(false);
         return;
       }
 
@@ -30,7 +28,6 @@ export default function Home() {
         onError(e);
       }
 
-      setIsLoading(false);
     }
 
     onLoad();
