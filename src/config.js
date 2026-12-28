@@ -1,8 +1,7 @@
-const config = {
-    MAX_ATTACHMENT_SIZE: 5000000,
+const dev = {
   s3: {
     REGION: "us-east-1",
-    BUCKET: "jahanabi-serverless-stack-uploads",
+    BUCKET: "dev-notes-infra-s3-uploads4f6eb0fd-vpdqjd5amtm6",
   },
   apiGateway: {
     REGION: "us-east-1",
@@ -10,10 +9,32 @@ const config = {
   },
   cognito: {
     REGION: "us-east-1",
-    USER_POOL_ID: "us-east-1_h8Y56HIkB",
-    APP_CLIENT_ID: "5ar8da9lntclvlt5rhjbo6lo4a",
-    IDENTITY_POOL_ID: "us-east-1:163666e5-3099-473f-a981-4b34f63a7688",
+    USER_POOL_ID: "us-east-1_j2LEqC0KI",
+    APP_CLIENT_ID: "3vokl0ov1kgv606ehk4v9osho2",
+    IDENTITY_POOL_ID: "us-east-1:d5b13d39-fbcd-4c8a-bba7-dd8912d1d364",
   },
+};
+
+const prod = {
+  s3: {
+    REGION: "us-east-1",
+    BUCKET: "prod-notes-infra-s3-uploads4f6eb0fd-5i3bgkruh9zb",
+  },
+  apiGateway: {
+    REGION: "us-east-1",
+    URL: "https://x8h3qpxen4.execute-api.us-east-1.amazonaws.com/prod",
+  },
+  cognito: {
+    REGION: "us-east-1",
+    USER_POOL_ID: "us-east-1_cJtOR7kBf",
+    APP_CLIENT_ID: "5244i1mg2jfvvd9ubf5n2oqrqp",
+    IDENTITY_POOL_ID: "us-east-1:44001578-e1b9-473d-bd2c-7378fe6fc07d",
+  },
+};
+
+const config = {
+  MAX_ATTACHMENT_SIZE: 5000000,
+  ...(process.env.REACT_APP_STAGE === "prod" ? prod : dev),
 };
 
 export default config;
