@@ -6,6 +6,7 @@ import { useAppContext } from "../libs/contextLib";
 import { onError } from "../libs/errorLib";
 import { BsPencilSquare } from "react-icons/bs";
 import { API } from "aws-amplify";
+import { Link } from "react-router-dom";
 import "./Home.css";
 
 export default function Home() {
@@ -72,28 +73,22 @@ export default function Home() {
     );
   }
 
-  function renderLander() {
-    return (
-      <div className="lander">
-        <h1>Scratch</h1>
-        <p className="text-muted">A simple note taking app</p>
+function renderLander() {
+  return (
+    <div className="lander">
+      <h1>Scratch</h1>
+      <p className="text-muted">A simple note taking app</p>
+      <div className="pt-3">
+        <Link to="/login" className="btn btn-info btn-lg mr-3">
+          Login
+        </Link>
+        <Link to="/signup" className="btn btn-success btn-lg">
+          Signup
+        </Link>
       </div>
-    );
-  }
-
-  function renderNotes() {
-    return (
-      <div className="notes">
-        <h2 className="pb-3 mt-4 mb-3 border-bottom">
-          Your Notes
-        </h2>
-
-        <ListGroup>
-          {!isLoading && renderNotesList(notes)}
-        </ListGroup>
-      </div>
-    );
-  }
+    </div>
+  );
+}
 
   return (
     <div className="Home">
