@@ -1,7 +1,7 @@
-
 import React, { useState } from "react";
 import { Auth } from "aws-amplify";
 import Form from "react-bootstrap/Form";
+import { BsEnvelope, BsLock } from "react-icons/bs";
 import LoaderButton from "../components/LoaderButton";
 import { useAppContext } from "../libs/contextLib";
 import { useFormFields } from "../libs/hooksLib";
@@ -40,36 +40,60 @@ export default function Login() {
 
   return (
     <div className="Login">
-      <Form onSubmit={handleSubmit}>
-        <Form.Group size="lg" controlId="email">
-          <Form.Label>Email</Form.Label>
-          <Form.Control
-            autoFocus
-            type="email"
-            value={fields.email}
-            onChange={handleFieldChange}
-          />
-        </Form.Group>
+      <div className="auth-card">
+        <div className="auth-card-accent" aria-hidden="true" />
+        <div className="auth-header">
+          <div className="auth-icon-halo">
+            <BsLock size={22} />
+          </div>
+          <h2>Welcome back</h2>
+          <p>Sign in to access your Scratch workspace</p>
+        </div>
 
-        <Form.Group size="lg" controlId="password">
-          <Form.Label>Password</Form.Label>
-          <Form.Control
-            type="password"
-            value={fields.password}
-            onChange={handleFieldChange}
-          />
-        </Form.Group>
+        <Form onSubmit={handleSubmit}>
+          <Form.Group size="lg" controlId="email">
+            <Form.Label>Email</Form.Label>
+            <div className="input-icon-group">
+              <span className="input-icon-prefix">
+                <BsEnvelope size={16} />
+              </span>
+              <Form.Control
+                autoFocus
+                type="email"
+                placeholder="you@example.com"
+                value={fields.email}
+                onChange={handleFieldChange}
+              />
+            </div>
+          </Form.Group>
 
-        <LoaderButton
-          block
-          size="lg"
-          type="submit"
-          isLoading={isLoading}
-          disabled={!validateForm()}
-        >
-          Login
-        </LoaderButton>
-      </Form>
+          <Form.Group size="lg" controlId="password">
+            <Form.Label>Password</Form.Label>
+            <div className="input-icon-group">
+              <span className="input-icon-prefix">
+                <BsLock size={16} />
+              </span>
+              <Form.Control
+                type="password"
+                placeholder="Enter your password"
+                value={fields.password}
+                onChange={handleFieldChange}
+              />
+            </div>
+          </Form.Group>
+
+          <LoaderButton
+            block
+            size="lg"
+            type="submit"
+            isLoading={isLoading}
+            disabled={!validateForm()}
+            className="auth-submit-btn"
+          >
+            Login
+          </LoaderButton>
+        </Form>
+      </div>
     </div>
   );
 }

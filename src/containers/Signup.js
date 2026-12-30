@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Form from "react-bootstrap/Form";
+import { BsEnvelope, BsLock, BsPersonPlus } from "react-icons/bs";
 import LoaderButton from "../components/LoaderButton";
 import { useAppContext } from "../libs/contextLib";
 import { useFormFields } from "../libs/hooksLib";
@@ -67,76 +68,119 @@ export default function Signup() {
 
   function renderConfirmationForm() {
     return (
-      <Form onSubmit={handleConfirmationSubmit}>
-        <Form.Group controlId="confirmationCode" size="lg">
-          <Form.Label>Confirmation Code</Form.Label>
-          <Form.Control
-            autoFocus
-            type="tel"
-            onChange={handleFieldChange}
-            value={fields.confirmationCode}
-          />
-          <Form.Text muted>
-            Please check your email for the code.
-          </Form.Text>
-        </Form.Group>
+      <div className="auth-card">
+        <div className="auth-card-accent" aria-hidden="true" />
+        <div className="auth-header">
+          <div className="auth-icon-halo">
+            <BsEnvelope size={22} />
+          </div>
+          <h2>Verify your email</h2>
+          <p>Enter the confirmation code sent to your inbox</p>
+        </div>
 
-        <LoaderButton
-          block
-          size="lg"
-          type="submit"
-          variant="success"
-          isLoading={isLoading}
-          disabled={!validateConfirmationForm()}
-        >
-          Verify
-        </LoaderButton>
-      </Form>
+        <Form onSubmit={handleConfirmationSubmit}>
+          <Form.Group controlId="confirmationCode" size="lg">
+            <Form.Label>Confirmation Code</Form.Label>
+            <Form.Control
+              autoFocus
+              type="tel"
+              placeholder="Enter 6-digit code"
+              onChange={handleFieldChange}
+              value={fields.confirmationCode}
+            />
+            <Form.Text muted>
+              Please check your email for the code.
+            </Form.Text>
+          </Form.Group>
+
+          <LoaderButton
+            block
+            size="lg"
+            type="submit"
+            variant="primary"
+            isLoading={isLoading}
+            disabled={!validateConfirmationForm()}
+            className="auth-submit-btn"
+          >
+            Verify
+          </LoaderButton>
+        </Form>
+      </div>
     );
   }
 
   function renderForm() {
     return (
-      <Form onSubmit={handleSubmit}>
-        <Form.Group controlId="email" size="lg">
-          <Form.Label>Email</Form.Label>
-          <Form.Control
-            autoFocus
-            type="email"
-            value={fields.email}
-            onChange={handleFieldChange}
-          />
-        </Form.Group>
+      <div className="auth-card">
+        <div className="auth-card-accent" aria-hidden="true" />
+        <div className="auth-header">
+          <div className="auth-icon-halo">
+            <BsPersonPlus size={22} />
+          </div>
+          <h2>Create your account</h2>
+          <p>Start organizing your notes with Scratch</p>
+        </div>
 
-        <Form.Group controlId="password" size="lg">
-          <Form.Label>Password</Form.Label>
-          <Form.Control
-            type="password"
-            value={fields.password}
-            onChange={handleFieldChange}
-          />
-        </Form.Group>
+        <Form onSubmit={handleSubmit}>
+          <Form.Group controlId="email" size="lg">
+            <Form.Label>Email</Form.Label>
+            <div className="input-icon-group">
+              <span className="input-icon-prefix">
+                <BsEnvelope size={16} />
+              </span>
+              <Form.Control
+                autoFocus
+                type="email"
+                placeholder="you@example.com"
+                value={fields.email}
+                onChange={handleFieldChange}
+              />
+            </div>
+          </Form.Group>
 
-        <Form.Group controlId="confirmPassword" size="lg">
-          <Form.Label>Confirm Password</Form.Label>
-          <Form.Control
-            type="password"
-            onChange={handleFieldChange}
-            value={fields.confirmPassword}
-          />
-        </Form.Group>
+          <Form.Group controlId="password" size="lg">
+            <Form.Label>Password</Form.Label>
+            <div className="input-icon-group">
+              <span className="input-icon-prefix">
+                <BsLock size={16} />
+              </span>
+              <Form.Control
+                type="password"
+                placeholder="Create a password"
+                value={fields.password}
+                onChange={handleFieldChange}
+              />
+            </div>
+          </Form.Group>
 
-        <LoaderButton
-          block
-          size="lg"
-          type="submit"
-          variant="success"
-          isLoading={isLoading}
-          disabled={!validateForm()}
-        >
-          Signup
-        </LoaderButton>
-      </Form>
+          <Form.Group controlId="confirmPassword" size="lg">
+            <Form.Label>Confirm Password</Form.Label>
+            <div className="input-icon-group">
+              <span className="input-icon-prefix">
+                <BsLock size={16} />
+              </span>
+              <Form.Control
+                type="password"
+                placeholder="Confirm your password"
+                onChange={handleFieldChange}
+                value={fields.confirmPassword}
+              />
+            </div>
+          </Form.Group>
+
+          <LoaderButton
+            block
+            size="lg"
+            type="submit"
+            variant="primary"
+            isLoading={isLoading}
+            disabled={!validateForm()}
+            className="auth-submit-btn"
+          >
+            Signup
+          </LoaderButton>
+        </Form>
+      </div>
     );
   }
 

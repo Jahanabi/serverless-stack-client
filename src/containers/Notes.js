@@ -1,7 +1,7 @@
-
 import React, { useRef, useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { API, Storage } from "aws-amplify";
+import { BsArrowLeft, BsPencil, BsCloudUpload, BsTrash, BsPaperclip } from "react-icons/bs";
 import { onError } from "../libs/errorLib";
 import Form from "react-bootstrap/Form";
 import LoaderButton from "../components/LoaderButton";
@@ -92,82 +92,109 @@ export default function Notes() {
     }
   }
 
-function deleteNote() {
-  return API.del("notes", `/notes/${id}`);
-}
-
-async function handleDelete(event) {
-  event.preventDefault();
-
-  const confirmed = window.confirm(
-    "Are you sure you want to delete this note?"
-  );
-
-  if (!confirmed) {
-    return;
+  function deleteNote() {
+    return API.del("notes", `/notes/${id}`);
   }
 
-  setIsDeleting(true);
+  async function handleDelete(event) {
+    event.preventDefault();
 
-  try {
-    await deleteNote();
-    window.location.assign("/");
-  } catch (e) {
-    onError(e);
-    setIsDeleting(false);
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this note?"
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    setIsDeleting(true);
+
+    try {
+      await deleteNote();
+      window.location.assign("/");
+    } catch (e) {
+      onError(e);
+      setIsDeleting(false);
+    }
   }
-}
 
   return (
     <div className="Notes">
+      <Link to="/" className="back-link">
+        <BsArrowLeft size={16} />
+        <span>Back to Notes</span>
+      </Link>
+
       {note && (
-        <Form onSubmit={handleSubmit}>
-          <Form.Group controlId="content">
-            <Form.Control
-              as="textarea"
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-            />
-          </Form.Group>
+        <div className="note-editor-card">
+          <div className="note-editor-header">
+            <span className="editor-title-icon">
+              <BsPencil size={18} />
+            </span>
+            <h2>Edit Note</h2>
+          </div>
 
-          <Form.Group controlId="file">
-            <Form.Label>Attachment</Form.Label>
+          <Form onSubmit={handleSubmit}>
+            <Form.Group controlId="content">
+              <Form.Label>Note Content</Form.Label>
+              <Form.Control
+                as="textarea"
+                value={content}
+                placeholder="Write your note here..."
+                onChange={(e) => setContent(e.target.value)}
+              />
+            </Form.Group>
 
-            {note.attachment && (
-              <p>
-                <a
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href={note.attachmentURL}
-                >
-                  {formatFilename(note.attachment)}
-                </a>
-              </p>
-            )}
+            <Form.Group controlId="file" className="attachment-group">
+              <Form.Label>Attachment</Form.Label>
 
-            <Form.Control onChange={handleFileChange} type="file" />
-          </Form.Group>
+              {note.attachment && (
+                <div className="existing-attachment">
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={note.attachmentURL}
+                    className="attachment-pill"
+                  >
+                    <BsPaperclip size={15} />
+                    <span>{formatFilename(note.attachment)}</span>
+                  </a>
+                </div>
+              )}
 
-          <LoaderButton
-            block
-            size="lg"
-            type="submit"
-            isLoading={isLoading}
-            disabled={!validateForm()}
-          >
-            Save
-          </LoaderButton>
+              <div className="upload-dropzone">
+                <div className="upload-dropzone-prompt">
+                  <BsCloudUpload size={22} className="upload-icon" />
+                  <span>Replace or upload attachment (Max {config.MAX_ATTACHMENT_SIZE / 1000000}MB)</span>
+                </div>
+                <Form.Control onChange={handleFileChange} type="file" />
+              </div>
+            </Form.Group>
 
-          <LoaderButton
-            block
-            size="lg"
-            variant="danger"
-            onClick={handleDelete}
-            isLoading={isDeleting}
-          >
-            Delete
-          </LoaderButton>
-        </Form>
+            <div className="note-editor-actions">
+              <LoaderButton
+                size="lg"
+                type="submit"
+                isLoading={isLoading}
+                disabled={!validateForm()}
+                className="editor-save-btn"
+              >
+                Save Note
+              </LoaderButton>
+
+              <LoaderButton
+                size="lg"
+                variant="danger"
+                onClick={handleDelete}
+                isLoading={isDeleting}
+                className="editor-delete-btn"
+              >
+                <BsTrash size={16} className="mr-2" />
+                Delete
+              </LoaderButton>
+            </div>
+          </Form>
+        </div>
       )}
     </div>
   );

@@ -1,11 +1,67 @@
+.Settings {
+  max-width: 600px;
+  margin: 0 auto;
+}
 
-@media all and (min-width: 480px) {
-    .Settings {
-        padding: 60px 0;
-    }
+.Settings .settings-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(221, 214, 254, 0.9);
+  border-radius: 24px;
+  padding: 36px 34px 32px;
+  box-shadow: var(--shadow-lg);
+}
 
-    .Settings form {
-        margin: 0 auto;
-        max-width: 480px;
-    }
+.Settings .settings-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #7c3aed, #6d28d9, #a855f7);
+}
+
+.Settings .settings-header {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f1effa;
+}
+
+.Settings .settings-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.Settings .settings-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--light-purple) 0%, #ddd6fe 100%);
+  color: var(--primary-purple);
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.14);
+}
+
+.Settings .settings-header h2 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.Settings .settings-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 575.98px) {
+  .Settings .settings-card {
+    padding: 26px 18px 22px;
+  }
 }

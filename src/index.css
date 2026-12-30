@@ -1,21 +1,157 @@
+:root {
+  --primary-purple: #6d28d9;
+  --primary-purple-hover: #5b21b6;
+  --secondary-purple: #7c3aed;
+  --light-purple: #ede9fe;
+  --lavender-soft: #f5f3ff;
+  --page-bg: #f8f7fc;
+  --surface-white: #ffffff;
+  --text-main: #27213b;
+  --text-secondary: #6b7280;
+  --border-subtle: #e5e7eb;
+  --border-purple: #ddd6fe;
+  --shadow-sm: 0 2px 6px rgba(39, 33, 59, 0.04);
+  --shadow-md: 0 10px 25px rgba(109, 40, 217, 0.08), 0 2px 6px rgba(39, 33, 59, 0.04);
+  --shadow-lg: 0 20px 48px rgba(109, 40, 217, 0.14), 0 6px 16px rgba(39, 33, 59, 0.06);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+}
+
 body {
-    margin: 0;
-    padding: 0;
-    color: #333;
-    font-size: 16px;
-    -moz-osx-font-smoothing: grayscale;
-    -webkit-font-smoothing: antialiased;
-    font-family: "Open Sans", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--page-bg);
+  color: var(--text-main);
+  font-size: 15px;
+  line-height: 1.6;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+
 h1, h2, h3, h4, h5, h6 {
-    font-family: "PT Serif", serif;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  color: var(--text-main);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
+
+a {
+  color: var(--primary-purple);
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--primary-purple-hover);
+}
+
 select.form-control,
 textarea.form-control,
 input.form-control {
-    font-size: 1rem;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  border: 1.5px solid #e9e5f5;
+  padding: 0.68rem 1rem;
+  color: var(--text-main);
+  background-color: #faf9fe;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-input[type=file] {
-    width: 100%;
+select.form-control:focus,
+textarea.form-control:focus,
+input.form-control:focus {
+  background-color: var(--surface-white);
+  border-color: var(--secondary-purple);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14);
+  outline: none;
+}
+
+input[type="file"] {
+  width: 100%;
+}
+
+/* Input with leading icon */
+.input-icon-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-prefix {
+  position: absolute;
+  left: 15px;
+  color: var(--secondary-purple);
+  opacity: 0.75;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.2s ease;
+}
+
+.input-icon-group:focus-within .input-icon-prefix {
+  opacity: 1;
+}
+
+.input-icon-group .form-control {
+  padding-left: 44px;
+  height: 48px;
+}
+
+.btn {
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--secondary-purple) 0%, var(--primary-purple) 100%);
+  border-color: var(--primary-purple);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.28);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-purple-hover) 100%) !important;
+  border-color: var(--primary-purple-hover) !important;
+  box-shadow: 0 8px 22px rgba(109, 40, 217, 0.38) !important;
+  transform: translateY(-2px);
+}
+
+.btn-primary:disabled,
+.btn-primary.disabled {
+  background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
+  border-color: #c4b5fd;
+  color: #ffffff;
+  box-shadow: none;
+  transform: none;
+  opacity: 0.85;
+}
+
+/* Back to Notes link */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-purple);
+  color: var(--primary-purple);
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none !important;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  background-color: var(--light-purple);
+  color: var(--primary-purple-hover);
+  transform: translateX(-3px);
 }
