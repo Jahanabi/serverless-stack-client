@@ -1,4 +1,137 @@
-.NewNote form textarea {
-  height: 300px;
+.NewNote {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.NewNote .note-editor-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(221, 214, 254, 0.9);
+  border-radius: 24px;
+  padding: 36px 34px 32px;
+  box-shadow: var(--shadow-lg);
+}
+
+.NewNote .note-editor-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #7c3aed, #6d28d9, #a855f7);
+}
+
+.NewNote .note-editor-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f1effa;
+}
+
+.NewNote .editor-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--light-purple) 0%, #ddd6fe 100%);
+  color: var(--primary-purple);
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.14);
+}
+
+.NewNote .note-editor-header h2 {
   font-size: 1.5rem;
+  margin: 0;
+}
+
+.NewNote .form-label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.NewNote form textarea {
+  height: 260px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  padding: 16px;
+  border-radius: 14px;
+  resize: vertical;
+}
+
+.NewNote .attachment-group {
+  margin-top: 22px;
+}
+
+.NewNote .upload-dropzone {
+  background: linear-gradient(160deg, var(--lavender-soft) 0%, #ffffff 100%);
+  border: 2px dashed var(--border-purple);
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-align: center;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.NewNote .upload-dropzone:hover {
+  border-color: var(--secondary-purple);
+  background: linear-gradient(160deg, var(--light-purple) 0%, #faf9fe 100%);
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.08);
+}
+
+.NewNote .upload-dropzone-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.NewNote .upload-icon {
+  color: var(--primary-purple);
+}
+
+.NewNote .upload-dropzone input[type="file"] {
+  border: none;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.NewNote .note-editor-actions {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.NewNote .editor-submit-btn {
+  min-width: 160px;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 0.98rem;
+}
+
+@media (max-width: 575.98px) {
+  .NewNote .note-editor-card {
+    padding: 26px 18px 22px;
+  }
+
+  .NewNote .editor-submit-btn {
+    width: 100%;
+  }
 }
