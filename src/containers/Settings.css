@@ -65,3 +65,42 @@
     padding: 26px 18px 22px;
   }
 }
+
+.account-settings-links {
+  display: grid;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.account-setting-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 17px;
+  border: 1px solid #eee8f8;
+  border-radius: 10px;
+  color: #56338f;
+  background: #faf8ff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.account-setting-link:hover {
+  background: #f1eaff;
+  border-color: #d8c6f5;
+  color: #7041c5;
+  text-decoration: none;
+}
+
+.settings-billing-section {
+  border-top: 1px solid #eee8f8;
+  padding-top: 22px;
+}
+
+.settings-billing-section h3 {
+  color: #302044;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}

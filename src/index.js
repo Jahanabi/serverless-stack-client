@@ -16,6 +16,9 @@ Amplify.configure({
     userPoolId: config.cognito.USER_POOL_ID,
     identityPoolId: config.cognito.IDENTITY_POOL_ID,
     userPoolWebClientId: config.cognito.APP_CLIENT_ID,
+    ...(config.cognito.OAUTH && {
+    oauth: config.cognito.OAUTH,
+   }),
   },
   Storage: {
     region: config.s3.REGION,
